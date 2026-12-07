@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAS Ganjil Matematika Kelas IV</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#eef2f7;color:#172033}
+.container{max-width:950px;margin:25px auto;padding:0 15px}
+.header{background:#102a43;border-radius:14px;overflow:hidden;margin-bottom:20px;box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.brand{display:flex;align-items:center;justify-content:center;gap:25px;padding:18px 25px;border-bottom:4px solid #d4af37}
+.logo-img{width:72px;height:72px;object-fit:contain;flex-shrink:0}
+.header-title{text-align:center;flex:1;color:white}
+.header-title h1{margin:0;font-size:22px;letter-spacing:.5px}
+.header-title h2{margin:6px 0;font-size:18px;font-weight:bold}
+.header-title p{margin:0;font-size:14px;color:#e8edf3}
+.card{background:white;border-radius:16px;padding:25px;margin-bottom:20px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.welcome{text-align:center}.welcome h2{margin-top:0;color:#102a43}#welcomeName{color:#1769aa}
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.info-box{background:#f3f6fa;border:1px solid #e1e7ee;border-radius:12px;padding:15px;text-align:center}
+.info-box strong{display:block;font-size:24px;color:#102a43}.info-box span{font-size:13px;color:#666}
+.status-jadwal{background:#e8f1fb;border:1px solid #bcd6f0;border-radius:10px;padding:12px 15px;margin:15px 0;font-size:14px;line-height:1.5;text-align:center}
+.form-group{margin-bottom:17px}.form-group label{display:block;font-weight:bold;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd5df;border-radius:9px;font-size:15px;font-family:inherit}
+input[readonly],select:disabled{background:#f1f3f5;color:#333}
+.btn{border:none;padding:13px 25px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer}
+.btn-primary{background:#102a43;color:white}.btn-primary:hover{background:#0b2033}
+.btn-success{background:#18794e;color:white}.btn-success:hover{background:#12613e}
+.btn:disabled{background:#9aa5b1;cursor:not-allowed}
+.progress-area{margin-bottom:20px}
+.progress-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:10px;flex-wrap:wrap}
+.timer{font-size:20px;font-weight:bold;color:#102a43;background:#f3f6fa;border:1px solid #d6dfe8;border-radius:9px;padding:6px 14px;font-variant-numeric:tabular-nums}
+.timer.kritis{color:#c0392b;border-color:#e6b0aa;background:#fdedec}
+.progress-info{display:flex;justify-content:space-between;font-size:14px;margin-bottom:7px}
+.progress-bar{width:100%;height:9px;background:#dce3ea;border-radius:10px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:#102a43;transition:.3s}
+.bacaan{background:#fdf8e8;border:1px solid #ecdca3;border-radius:12px;padding:18px;margin-bottom:17px;line-height:1.7}
+.bacaan p{margin:0 0 12px}.bacaan p:last-child{margin-bottom:0}
+.question{background:#f8fafc;border:1px solid #e0e6ed;border-radius:12px;padding:18px;margin-bottom:17px}
+.question-title{font-weight:bold;margin-bottom:13px;line-height:1.7}
+.question ul{margin:6px 0 6px 20px;padding:0}
+.petunjuk{font-size:14px;color:#555;margin:0 0 12px}
+.option{display:block;padding:9px 10px;margin:5px 0;border-radius:7px;cursor:pointer;line-height:1.5}
+.option:hover{background:#edf2f7}.option input{width:auto;margin-right:8px}
+.result-box{text-align:center}.score{font-size:55px;font-weight:bold;color:#102a43;margin:10px 0}
+.result-detail{background:#f4f7fa;border-radius:12px;padding:18px;margin-top:20px}.result-detail p{margin:8px 0}
+.review-item{border:1px solid #dce3ea;border-radius:10px;padding:15px;margin-bottom:12px}
+.gagal{background:#fdedec;border:1px solid #e6b0aa;color:#922b21;border-radius:10px;padding:14px;margin-top:18px;line-height:1.5;display:none}
+.page{display:none}.page.active{display:block}
+@media(max-width:650px){
+.container{margin-top:10px}.brand{gap:8px;padding:15px 10px}.logo-img{width:55px;height:55px}
+.header-title h1{font-size:15px}.header-title h2{font-size:13px}.header-title p{font-size:10px}
+.info-grid{grid-template-columns:1fr}.card{padding:18px}
+}
+#securityWarning{
+  display:none;position:fixed;left:50%;top:18px;transform:translateX(-50%);
+  z-index:99998;background:#fff3cd;color:#664d03;border:1px solid #ffecb5;
+  border-radius:12px;padding:13px 18px;box-shadow:0 6px 20px rgba(0,0,0,.18);
+  width:min(92%,520px);text-align:center;font-weight:bold;line-height:1.4;
+}
+</style>
+</head>
+<body>
+
+<div id="securityWarning">⚠️ Jangan keluar dari halaman ujian. Jika keluar, ujian akan dijeda sampai dibuka guru.</div>
+
+<div class="container">
+
+<div class="header">
+<div class="brand">
+<img src="logo-lamongan.png" class="logo-img" alt="Logo Lamongan">
+<div class="header-title">
+<h1>SUMATIF AKHIR SEMESTER GANJIL</h1>
+<h2>SDN 1 SENDANGREJO</h2>
+<p>TAHUN PELAJARAN 2026/2027 • MATEMATIKA</p>
+</div>
+<img src="logo-sekolah.png" class="logo-img" alt="Logo SDN 1 Sendangrejo">
+</div>
+</div>
+
+<!-- HALAMAN MULAI -->
+<div id="startPage" class="page active">
+<div class="card welcome">
+<h2>Selamat Datang, <span id="welcomeName">Peserta Didik!</span></h2>
+<p>Silakan pilih nomor absen untuk melanjutkan ujian.</p>
+</div>
+<div class="card">
+<div class="info-grid">
+<div class="info-box"><strong>15</strong><span>Pilihan Ganda</span></div>
+<div class="info-box"><strong>5</strong><span>PG Kompleks</span></div>
+<div class="info-box"><strong>5</strong><span>Uraian</span></div>
+</div>
+
+<div class="status-jadwal">Waktu pengerjaan: <b>90 menit</b>. Timer mulai berjalan saat kamu menekan MULAI UJIAN.</div>
+
+<div class="form-group">
+<label for="absen">No. Absen</label>
+<select id="absen" onchange="pilihAbsen()">
+<option value="">-- Pilih No. Absen --</option>
+<option value="1">1</option><option value="2">2</option><option value="3">3</option>
+<option value="4">4</option><option value="5">5</option><option value="6">6</option>
+<option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="nama">Nama Lengkap</label>
+<input type="text" id="nama" readonly placeholder="Nama akan muncul otomatis">
+</div>
+
+<div class="form-group">
+<label for="kelas">Kelas / Fase</label>
+<select id="kelas" disabled><option value="IV / B">IV / B</option></select>
+</div>
+
+<div class="form-group">
+<label for="mapel">Mata Pelajaran</label>
+<select id="mapel" disabled><option value="Matematika">Matematika</option></select>
+</div>
+
+<div style="text-align:center;margin-top:25px;">
+<button id="btnMulai" class="btn btn-primary" onclick="mulaiUjian()">MULAI UJIAN</button>
+</div>
+</div>
+</div>
+
+<!-- HALAMAN UJIAN -->
+<div id="examPage" class="page">
+<div class="card">
+<div class="progress-area">
+<div class="progress-top">
+<span style="font-size:14px;color:#555">Sisa waktu</span>
+<div class="timer" id="timer">01:30:00</div>
+</div>
+<div class="progress-info">
+<span id="progressText">0 / 25 soal terjawab</span><span>Progress</span>
+</div>
+<div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+</div>
+
+<form id="examForm" onsubmit="return false">
+
+<h2>I. Pilihan Ganda</h2>
+<p class="petunjuk">Pilihlah satu jawaban yang paling tepat!</p>
+
+<div class="question"><div class="question-title">
+1. Pak Budi memanen padi dari tiga petak sawahnya. Petak pertama menghasilkan 3.450 kg, petak kedua 2.875 kg, dan petak ketiga 3.125 kg. Total seluruh hasil panen padi Pak Budi adalah ....
+</div>
+<label class="option"><input type="radio" name="q1" value="A">A. 9.350 kg</label>
+<label class="option"><input type="radio" name="q1" value="B">B. 9.450 kg</label>
+<label class="option"><input type="radio" name="q1" value="C">C. 9.540 kg</label>
+<label class="option"><input type="radio" name="q1" value="D">D. 9.550 kg</label>
+</div>
+
+<div class="question"><div class="question-title">
+2. Ibu memberikan teka-teki bilangan kepada Rina: "Aku adalah bilangan 4 angka. Angka ribuanku adalah 7. Angka ratusanku adalah 5. Angka puluhanku adalah 0, dan angka satuanku adalah bilangan ganjil terbesar satu angka." Jika bilangan tersebut dikurangi 1.250, hasilnya adalah ....
+</div>
+<label class="option"><input type="radio" name="q2" value="A">A. 6.259</label>
+<label class="option"><input type="radio" name="q2" value="B">B. 6.359</label>
+<label class="option"><input type="radio" name="q2" value="C">C. 7.259</label>
+<label class="option"><input type="radio" name="q2" value="D">D. 8.759</label>
+</div>
+
+<div class="question"><div class="question-title">
+3. Dalam sebuah lomba lari maraton, nomor dada empat peserta adalah Andi (4.209), Bayu (4.092), Candra (4.290), dan Dimas (4.902). Selisih antara nomor dada terbesar dan nomor dada terkecil adalah ....
+</div>
+<label class="option"><input type="radio" name="q3" value="A">A. 710</label>
+<label class="option"><input type="radio" name="q3" value="B">B. 810</label>
+<label class="option"><input type="radio" name="q3" value="C">C. 890</label>
+<label class="option"><input type="radio" name="q3" value="D">D. 910</label>
+</div>
+
+<div class="question"><div class="question-title">
+4. Toko buku "Cerdas" memiliki persediaan 850 buku tulis. Pada minggu pertama terjual 375 buku, dan pada minggu kedua datang kiriman baru sebanyak 420 buku. Jika pada minggu ketiga terjual lagi 510 buku, sisa buku di toko sekarang adalah ....
+</div>
+<label class="option"><input type="radio" name="q4" value="A">A. 375 buku</label>
+<label class="option"><input type="radio" name="q4" value="B">B. 385 buku</label>
+<label class="option"><input type="radio" name="q4" value="C">C. 475 buku</label>
+<label class="option"><input type="radio" name="q4" value="D">D. 895 buku</label>
+</div>
+
+<div class="question"><div class="question-title">
+5. Sebuah pabrik roti memproduksi 145 bungkus roti setiap hari selama 6 hari. Semua roti tersebut dikemas ke dalam kardus besar yang masing-masing berisi 15 bungkus roti. Banyak kardus besar yang dibutuhkan untuk mengemas seluruh roti adalah ....
+</div>
+<label class="option"><input type="radio" name="q5" value="A">A. 56 kardus</label>
+<label class="option"><input type="radio" name="q5" value="B">B. 58 kardus</label>
+<label class="option"><input type="radio" name="q5" value="C">C. 62 kardus</label>
+<label class="option"><input type="radio" name="q5" value="D">D. 68 kardus</label>
+</div>
+
+<div class="question"><div class="question-title">
+6. Bu Siti membeli 6 kotak pensil untuk hadiah lomba, dengan setiap kotak berisi 18 batang pensil. Sebanyak 18 batang pensil disimpan sebagai cadangan, sedangkan sisanya dibagikan sama rata kepada 9 pemenang lomba. Banyak pensil yang diterima setiap pemenang adalah ....
+</div>
+<label class="option"><input type="radio" name="q6" value="A">A. 9 batang</label>
+<label class="option"><input type="radio" name="q6" value="B">B. 10 batang</label>
+<label class="option"><input type="radio" name="q6" value="C">C. 11 batang</label>
+<label class="option"><input type="radio" name="q6" value="D">D. 12 batang</label>
+</div>
+
+<div class="question"><div class="question-title">
+7. Ibu memotong sebuah kue bolu menjadi 12 bagian sama besar. Ayah memakan <sup>2</sup>&frasl;<sub>12</sub> bagian, kakak memakan <sup>4</sup>&frasl;<sub>12</sub> bagian, dan adik memakan <sup>3</sup>&frasl;<sub>12</sub> bagian. Sisa kue bolu yang belum dimakan adalah ....
+</div>
+<label class="option"><input type="radio" name="q7" value="A">A. <sup>2</sup>&frasl;<sub>12</sub> bagian</label>
+<label class="option"><input type="radio" name="q7" value="B">B. <sup>3</sup>&frasl;<sub>12</sub> bagian</label>
+<label class="option"><input type="radio" name="q7" value="C">C. <sup>4</sup>&frasl;<sub>12</sub> bagian</label>
+<label class="option"><input type="radio" name="q7" value="D">D. <sup>9</sup>&frasl;<sub>12</sub> bagian</label>
+</div>
+
+<div class="question"><div class="question-title">
+8. Edo memiliki tali sepanjang <sup>7</sup>&frasl;<sub>10</sub> meter. Ia menggunakan <sup>3</sup>&frasl;<sub>10</sub> meter untuk mengikat tongkat, lalu ayah memberinya lagi tali sepanjang <sup>5</sup>&frasl;<sub>10</sub> meter. Panjang tali Edo sekarang adalah ....
+</div>
+<label class="option"><input type="radio" name="q8" value="A">A. <sup>7</sup>&frasl;<sub>10</sub> meter</label>
+<label class="option"><input type="radio" name="q8" value="B">B. <sup>8</sup>&frasl;<sub>10</sub> meter</label>
+<label class="option"><input type="radio" name="q8" value="C">C. <sup>9</sup>&frasl;<sub>10</sub> meter</label>
+<label class="option"><input type="radio" name="q8" value="D">D. 1 meter</label>
+</div>
+
+<div class="question"><div class="question-title">
+9. Diketahui pecahan senilai: <sup>3</sup>&frasl;<sub>4</sub> = <sup>a</sup>&frasl;<sub>12</sub> = <sup>15</sup>&frasl;<sub>b</sub>. Nilai dari a + b adalah ....
+</div>
+<label class="option"><input type="radio" name="q9" value="A">A. 24</label>
+<label class="option"><input type="radio" name="q9" value="B">B. 27</label>
+<label class="option"><input type="radio" name="q9" value="C">C. 29</label>
+<label class="option"><input type="radio" name="q9" value="D">D. 32</label>
+</div>
+
+<div class="question"><div class="question-title">
+10. Harga sebuah tas adalah Rp100.000. Toko memberikan diskon sebesar 35%. Jika Rani membayar menggunakan selembar uang Rp100.000, uang kembalian yang diterima Rani adalah ....
+</div>
+<label class="option"><input type="radio" name="q10" value="A">A. Rp35.000</label>
+<label class="option"><input type="radio" name="q10" value="B">B. Rp45.000</label>
+<label class="option"><input type="radio" name="q10" value="C">C. Rp55.000</label>
+<label class="option"><input type="radio" name="q10" value="D">D. Rp65.000</label>
+</div>
+
+<div class="question"><div class="question-title">
+11. Perhatikan pola susunan batang korek api berikut: Pola 1 membutuhkan 4 batang, Pola 2 membutuhkan 7 batang, dan Pola 3 membutuhkan 10 batang. Banyak batang korek api yang dibutuhkan untuk membuat Pola ke-8 adalah ....
+</div>
+<label class="option"><input type="radio" name="q11" value="A">A. 22 batang</label>
+<label class="option"><input type="radio" name="q11" value="B">B. 24 batang</label>
+<label class="option"><input type="radio" name="q11" value="C">C. 25 batang</label>
+<label class="option"><input type="radio" name="q11" value="D">D. 28 batang</label>
+</div>
+
+<div class="question"><div class="question-title">
+12. Raka menyusun kelereng membentuk pola segitiga: susunan ke-1 ada 1 kelereng, ke-2 ada 3 kelereng, ke-3 ada 6 kelereng, dan ke-4 ada 10 kelereng. Banyak kelereng pada susunan ke-7 adalah ....
+</div>
+<label class="option"><input type="radio" name="q12" value="A">A. 21 kelereng</label>
+<label class="option"><input type="radio" name="q12" value="B">B. 25 kelereng</label>
+<label class="option"><input type="radio" name="q12" value="C">C. 28 kelereng</label>
+<label class="option"><input type="radio" name="q12" value="D">D. 36 kelereng</label>
+</div>
+
+<div class="question"><div class="question-title">
+13. Dalam gedung pertunjukan, baris ke-1 (paling depan) terdapat 36 kursi, baris ke-2 terdapat 32 kursi, dan baris ke-3 terdapat 28 kursi. Jika gedung tersebut memiliki 8 baris kursi, banyak kursi pada baris paling belakang adalah ....
+</div>
+<label class="option"><input type="radio" name="q13" value="A">A. 8 kursi</label>
+<label class="option"><input type="radio" name="q13" value="B">B. 12 kursi</label>
+<label class="option"><input type="radio" name="q13" value="C">C. 16 kursi</label>
+<label class="option"><input type="radio" name="q13" value="D">D. 20 kursi</label>
+</div>
+
+<div class="question"><div class="question-title">
+14. Diketahui pola bilangan membesar: 14, 21, 28, A, 42, B, 56. Selisih nilai B dan A adalah ....
+</div>
+<label class="option"><input type="radio" name="q14" value="A">A. 7</label>
+<label class="option"><input type="radio" name="q14" value="B">B. 14</label>
+<label class="option"><input type="radio" name="q14" value="C">C. 21</label>
+<label class="option"><input type="radio" name="q14" value="D">D. 84</label>
+</div>
+
+<div class="question"><div class="question-title">
+15. Bimo menyusun kancing baju membentuk pola: Kelompok 1 berisi 3 kancing, Kelompok 2 berisi 6 kancing, Kelompok 3 berisi 12 kancing, dan Kelompok 4 berisi 24 kancing. Jumlah seluruh kancing dari Kelompok 1 sampai Kelompok 5 adalah ....
+</div>
+<label class="option"><input type="radio" name="q15" value="A">A. 45 kancing</label>
+<label class="option"><input type="radio" name="q15" value="B">B. 48 kancing</label>
+<label class="option"><input type="radio" name="q15" value="C">C. 93 kancing</label>
+<label class="option"><input type="radio" name="q15" value="D">D. 96 kancing</label>
+</div>
+
+<h2>II. Pilihan Ganda Kompleks</h2>
+<p class="petunjuk">Pilihlah lebih dari satu jawaban yang benar (dapat memilih 2 atau 3 jawaban yang tepat, atau sesuai petunjuk)!</p>
+
+<div class="question"><div class="question-title">
+16. Ibu guru menuliskan angka 36 di papan tulis dan meminta siswa mencari faktor-faktor dari bilangan tersebut untuk membagi kelompok belajar sama rata. Pernyataan yang benar mengenai faktor dan kelipatan bilangan di bawah ini adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q16" value="A">A. Faktor dari bilangan 36 adalah 1, 2, 3, 4, 6, 9, 12, 18, dan 36.</label>
+<label class="option"><input type="checkbox" name="q16" value="B">B. Jika 36 siswa dibagi menjadi 4 kelompok, setiap kelompok berisi 9 siswa.</label>
+<label class="option"><input type="checkbox" name="q16" value="C">C. Kelipatan bilangan 7 yang terletak di antara 20 dan 45 adalah 21, 28, 35, dan 42.</label>
+<label class="option"><input type="checkbox" name="q16" value="D">D. Bilangan 48 merupakan salah satu kelipatan dari bilangan 9.</label>
+</div>
+
+<div class="question"><div class="question-title">
+17. Dalam kegiatan senam pagi, setiap barisan diisi oleh siswa dengan jumlah kelipatan 6. Sementara itu, panitia menyiapkan 48 botol air mineral yang akan dibagikan sama banyak ke dalam beberapa kardus kecil. Pernyataan perhitungan yang benar adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q17" value="A">A. Banyak siswa pada barisan ke-4 (kelipatan ke-4 dari 6) adalah 24 siswa.</label>
+<label class="option"><input type="checkbox" name="q17" value="B">B. Jumlah total siswa pada 3 barisan pertama (kelipatan 6 pertama, kedua, dan ketiga) adalah 6 + 12 + 18 = 36 siswa.</label>
+<label class="option"><input type="checkbox" name="q17" value="C">C. Kardus kecil yang dapat digunakan untuk membagi habis 48 botol air adalah 6 kardus atau 8 kardus (faktor dari 48).</label>
+<label class="option"><input type="checkbox" name="q17" value="D">D. Jika 48 botol air dibagi ke dalam 5 kardus, semua botol akan terbagi habis tanpa sisa.</label>
+</div>
+
+<div class="question"><div class="question-title">
+18. Urutan angka pada kartu bilangan milik Dani adalah 4, 0, 8, 5. Dani menyusun kartu-kartu tersebut menjadi bilangan 4 angka terbesar dan bilangan 4 angka terkecil (angka 0 tidak boleh di depan). Hasil perhitungan yang tepat adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q18" value="A">A. Bilangan terbesar yang terbentuk adalah 8.540.</label>
+<label class="option"><input type="checkbox" name="q18" value="B">B. Bilangan terkecil yang terbentuk adalah 4.058.</label>
+<label class="option"><input type="checkbox" name="q18" value="C">C. Selisih bilangan terbesar dan terkecil yang terbentuk adalah 4.482.</label>
+<label class="option"><input type="checkbox" name="q18" value="D">D. Jumlah bilangan terbesar dan terkecil yang terbentuk adalah 12.698.</label>
+</div>
+
+<div class="question"><div class="question-title">
+19. Pak Roni memiliki kebun seluas 100 m<sup>2</sup>. Sebanyak 0,45 bagian ditanami jagung, <sup>30</sup>&frasl;<sub>100</sub> bagian ditanami singkong, dan sisanya ditanami cabai. Perhitungan luas kebun Pak Roni yang benar adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q19" value="A">A. Luas kebun yang ditanami jagung adalah 45 m<sup>2</sup>.</label>
+<label class="option"><input type="checkbox" name="q19" value="B">B. Luas kebun yang ditanami cabai adalah 100 − (45 + 30) = 25 m<sup>2</sup>.</label>
+<label class="option"><input type="checkbox" name="q19" value="C">C. Selisih luas kebun jagung dan cabai adalah 20 m<sup>2</sup>.</label>
+<label class="option"><input type="checkbox" name="q19" value="D">D. Jumlah bagian kebun yang ditanami singkong dan cabai adalah 0,55 atau 55%.</label>
+</div>
+
+<div class="question"><div class="question-title">
+20. Nisa menabung setiap minggu dengan aturan selalu bertambah Rp4.500 dari minggu sebelumnya. Jika pada minggu ke-1 Nisa menabung Rp5.000, perhitungan tabungan Nisa yang benar adalah ....
+</div>
+<label class="option"><input type="checkbox" name="q20" value="A">A. Pada minggu ke-4, Nisa menabung sebesar 5.000 + (3 × 4.500) = Rp18.500.</label>
+<label class="option"><input type="checkbox" name="q20" value="B">B. Pada minggu ke-6, Nisa menabung sebesar Rp27.500.</label>
+<label class="option"><input type="checkbox" name="q20" value="C">C. Total tabungan Nisa selama 4 minggu pertama adalah Rp47.000.</label>
+<label class="option"><input type="checkbox" name="q20" value="D">D. Selisih tabungan minggu ke-5 dan minggu ke-2 adalah Rp14.500.</label>
+</div>
+
+<h2>III. Uraian</h2>
+<p class="petunjuk">Jawablah pertanyaan berikut dengan langkah penyelesaian yang jelas dan tepat!</p>
+
+<div class="question"><div class="question-title">
+21. Sebuah gudang sembako memiliki persediaan 4.250 kg beras. Pada hari Senin terjual 1.475 kg beras, dan pada hari Selasa terjual lagi 1.680 kg beras. Pada hari Rabu, datang kiriman beras baru sebanyak 2.150 kg. Berapa kilogram persediaan beras di gudang tersebut sekarang?
+</div><textarea name="q21" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+22. Koperasi sekolah membeli 8 pak buku tulis. Setiap pak berisi 12 buku tulis. Seluruh buku tulis tersebut akan dibagikan sama rata kepada 6 siswa berprestasi. Berapa banyak buku tulis yang diterima oleh masing-masing siswa?
+</div><textarea name="q22" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+23. Siska mengikuti ujian matematika yang terdiri dari 50 soal. Ia berhasil menjawab benar 42 soal, menjawab salah 5 soal, dan sisanya tidak dijawab.<br><br>
+a. Berapa persen soal yang dijawab benar oleh Siska?<br>
+b. Nyatakan bagian soal yang tidak dijawab dalam bentuk pecahan biasa (perseratus) dan desimal!
+</div><textarea name="q23" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+24. Ibu memiliki pita sepanjang <sup>9</sup>&frasl;<sub>10</sub> meter. Pita tersebut digunakan sepanjang <sup>4</sup>&frasl;<sub>10</sub> meter untuk menghias kado adik, dan <sup>2</sup>&frasl;<sub>10</sub> meter untuk membuat ikat rambut. Berapa meter sisa pita Ibu sekarang? Tuliskan juga hasil akhirnya dalam bentuk pecahan desimal!
+</div><textarea name="q24" rows="5"></textarea></div>
+
+<div class="question"><div class="question-title">
+25. Sebuah tangki penampungan air berisi 600 liter air. Karena keran bagian bawah bocor, volume air di dalam tangki berkurang secara teratur setiap jam:
+<ul>
+<li>Setelah 1 jam tersisa 555 liter</li>
+<li>Setelah 2 jam tersisa 510 liter</li>
+<li>Setelah 3 jam tersisa 465 liter</li>
+</ul>
+Berapa liter sisa air di dalam tangki setelah 7 jam?
+</div><textarea name="q25" rows="5"></textarea></div>
+
+<div style="text-align:center;margin-top:30px;">
+<button type="button" class="btn btn-success" onclick="kumpulkanUjian()">KUMPULKAN JAWABAN</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- HALAMAN HASIL -->
+<div id="resultPage" class="page">
+<div class="card result-box">
+<h2>Ujian Selesai 🎉</h2>
+<p id="resultName"></p>
+<div class="score" id="finalScore">0</div>
+<p>Nilai sementara (PG + PG Kompleks)</p>
+<div class="result-detail">
+<p><strong>Pilihan Ganda:</strong> <span id="pgBenar"></span> / 15 benar &nbsp;→&nbsp; <span id="nilaiPG"></span> / 45</p>
+<p><strong>PG Kompleks:</strong> <span id="pgkNilai"></span> / 20</p>
+<p><strong>Uraian:</strong> dinilai oleh guru (maks. 35)</p>
+</div>
+<div class="gagal" id="pesanGagal">
+Jawaban belum berhasil terkirim ke guru. Jangan tutup halaman ini. Periksa koneksi internet, lalu tekan tombol di bawah untuk mengirim ulang.
+<br><br>
+<button class="btn btn-primary" onclick="kirimUlang()">KIRIM ULANG</button>
+</div>
+<br>
+<button class="btn btn-primary" onclick="kembaliKeAwal()">KEMBALI KE HALAMAN AWAL</button>
+</div>
+<div class="card"><h2>Jawaban Kamu</h2><div id="review"></div></div>
+</div>
+
+</div>
+
+<script>
+const ENDPOINT_NILAI="https://script.google.com/macros/s/AKfycbzdk-LqdWO9p0Bv_tO-VCVXsW3B3-bQg5zl0HvjthhVysq5IOH13BbDXiU62IoN95GtOw/exec";
+const PASSWORD_GURU="adjiii";
+const NAMA_SHEET="Matematika";
+const MAPEL="Matematika";
+
+// Waktu pengerjaan: 90 menit
+const DURASI_MS=90*60*1000;
+
+const siswa={
+"1":"Achmad Naufal Putra Yulianto",
+"2":"Aldo Syarul Ramdhan",
+"3":"Danish Raffa Faizan",
+"4":"Fabian Arrafif",
+"5":"Meli Anggraini",
+"6":"Muhammad Daffa Al Baihaqi",
+"7":"Nadhira Azkadina Putri",
+"8":"Nur Azizah",
+"9":"Raffasya Ali Alfarizqi",
+"10":"Assyfa Putri Zahrany"
+};
+
+const kunciPG={
+q1:"B",q2:"A",q3:"B",q4:"B",q5:"B",q6:"B",q7:"B",q8:"C",q9:"C",q10:"A",
+q11:"C",q12:"C",q13:"A",q14:"B",q15:"C"
+};
+
+const kunciPGK={
+q16:["A","B","C"],
+q17:["A","B","C"],
+q18:["A","B","C"],
+q19:["A","B","C","D"],
+q20:["A","B","C"]
+};
+
+let absenAktif="";
+let ujianAktif=false;
+let ujianTerkunci=false;
+let sedangMengumpulkan=false;
+let deadline=0;
+let timerId=null;
+let dataKirim=null;
+
+/* ---------- penyimpanan lokal (aman bila diblokir) ---------- */
+function kunciLS(jenis,absen){return `sas_${jenis}_${absen}`}
+function simpan(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function ambil(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function hapus(k){try{localStorage.removeItem(k)}catch(e){}}
+
+/* ---------- pilih absen ---------- */
+function pilihAbsen(){
+  const absen=document.getElementById("absen").value;
+  const nama=document.getElementById("nama");
+  const welcome=document.getElementById("welcomeName");
+  if(absen&&siswa[absen]){nama.value=siswa[absen];welcome.textContent=siswa[absen]}
+  else{nama.value="";welcome.textContent="Peserta Didik!"}
+}
+
+/* ---------- membaca & menyimpan jawaban ---------- */
+function getJawaban(i){
+  const form=document.getElementById("examForm");
+  if(i<=15){
+    const c=form.querySelector(`input[name="q${i}"]:checked`);
+    return c?c.value:"";
+  }
+  if(i<=20){
+    return Array.from(form.querySelectorAll(`input[name="q${i}"]:checked`)).map(e=>e.value);
+  }
+  return form.querySelector(`textarea[name="q${i}"]`).value;
+}
+
+function sudahDijawab(i){
+  const j=getJawaban(i);
+  if(Array.isArray(j))return j.length>0;
+  return String(j).trim()!=="";
+}
+
+function updateProgress(){
+  let answered=0;
+  for(let i=1;i<=25;i++)if(sudahDijawab(i))answered++;
+  document.getElementById("progressText").textContent=`${answered} / 25 soal terjawab`;
+  document.getElementById("progressFill").style.width=(answered/25*100)+"%";
+}
+
+function simpanJawaban(){
+  if(!absenAktif)return;
+  const data={};
+  for(let i=1;i<=25;i++)data[`q${i}`]=getJawaban(i);
+  simpan(kunciLS("jawab",absenAktif),JSON.stringify(data));
+}
+
+function pulihkanJawaban(absen){
+  const raw=ambil(kunciLS("jawab",absen));
+  if(!raw)return;
+  let data;
+  try{data=JSON.parse(raw)}catch(e){return}
+  const form=document.getElementById("examForm");
+  for(let i=1;i<=15;i++){
+    if(data[`q${i}`]){
+      const el=form.querySelector(`input[name="q${i}"][value="${data[`q${i}`]}"]`);
+      if(el)el.checked=true;
+    }
+  }
+  for(let i=16;i<=20;i++){
+    if(Array.isArray(data[`q${i}`])){
+      data[`q${i}`].forEach(v=>{
+        const el=form.querySelector(`input[name="q${i}"][value="${v}"]`);
+        if(el)el.checked=true;
+      });
+    }
+  }
+  for(let i=21;i<=25;i++){
+    const ta=form.querySelector(`textarea[name="q${i}"]`);
+    if(ta&&typeof data[`q${i}`]==="string")ta.value=data[`q${i}`];
+  }
+}
+
+function bersihkanFormUjian(){
+  const form=document.getElementById("examForm");
+  form.reset();
+  form.querySelectorAll("textarea").forEach(t=>t.value="");
+  updateProgress();
+}
+
+function onJawabanBerubah(){
+  if(!ujianAktif)return;
+  updateProgress();
+  simpanJawaban();
+}
+
+/* ---------- mulai ujian ---------- */
+function mulaiUjian(){
+  const absen=document.getElementById("absen").value;
+  const nama=document.getElementById("nama").value;
+  if(!absen){alert("Silakan pilih No. Absen terlebih dahulu.");return}
+  if(!nama){alert("Nama belum muncul.");return}
+
+  absenAktif=absen;
+
+  // Timer mulai saat pertama kali menekan MULAI, lalu tersimpan
+  // sehingga refresh tidak mengulang waktu.
+  let mulai=Number(ambil(kunciLS("mulai",absen))||0);
+  if(!mulai){
+    mulai=Date.now();
+    simpan(kunciLS("mulai",absen),String(mulai));
+  }
+  deadline=mulai+DURASI_MS;
+
+  pulihkanJawaban(absen);
+
+  document.getElementById("startPage").classList.remove("active");
+  document.getElementById("resultPage").classList.remove("active");
+  document.getElementById("examPage").classList.add("active");
+  ujianAktif=true;
+  sedangMengumpulkan=false;
+  updateProgress();
+  mulaiTimer();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function kembaliKeAwal(){
+  document.getElementById("resultPage").classList.remove("active");
+  document.getElementById("examPage").classList.remove("active");
+  document.getElementById("startPage").classList.add("active");
+  document.getElementById("absen").value="";
+  document.getElementById("nama").value="";
+  document.getElementById("welcomeName").textContent="Peserta Didik!";
+  bersihkanFormUjian();
+  dataKirim=null;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---------- timer ---------- */
+function formatWaktu(ms){
+  const s=Math.max(0,Math.floor(ms/1000));
+  const h=Math.floor(s/3600), m=Math.floor(s%3600/60), d=s%60;
+  return [h,m,d].map(x=>String(x).padStart(2,"0")).join(":");
+}
+
+function tick(){
+  const sisa=deadline-Date.now();
+  const el=document.getElementById("timer");
+  if(sisa<=0){
+    el.textContent="00:00:00";
+    clearInterval(timerId);
+    if(!sedangMengumpulkan)kumpulkanUjian(true);
+    return;
+  }
+  el.textContent=formatWaktu(sisa);
+  el.classList.toggle("kritis",sisa<=5*60*1000);
+}
+
+function mulaiTimer(){
+  if(timerId)clearInterval(timerId);
+  tick();
+  timerId=setInterval(tick,1000);
+}
+
+/* ---------- penilaian ---------- */
+// Pilihan ganda kompleks: semua benar & tidak ada salah = 4;
+// satu kesalahan (salah pilih atau kurang satu) = 2; lainnya = 0.
+function skorPGK(jawab,kunci){
+  if(!Array.isArray(jawab)||jawab.length===0)return 0;
+  const salah=jawab.filter(x=>!kunci.includes(x)).length;
+  const kurang=kunci.filter(x=>!jawab.includes(x)).length;
+  const error=salah+kurang;
+  if(error===0)return 4;
+  if(error===1)return 2;
+  return 0;
+}
+
+function hitungNilai(){
+  let pgBenar=0;
+  for(let i=1;i<=15;i++){
+    if(getJawaban(i)===kunciPG[`q${i}`])pgBenar++;
+  }
+  const nilaiPG=pgBenar*3;
+
+  let nilaiPGK=0;
+  let pgkBenar=0;
+  for(let i=16;i<=20;i++){
+    const skor=skorPGK(getJawaban(i),kunciPGK[`q${i}`]);
+    nilaiPGK+=skor;
+    if(skor===4)pgkBenar++;
+  }
+
+  return {
+    pgBenar,nilaiPG,nilaiPGK,pgkBenar,
+    nilaiSementara:nilaiPG+nilaiPGK
+  };
+}
+
+async function kumpulkanUjian(otomatis=false){
+  if(sedangMengumpulkan)return;
+  if(!otomatis){
+    const yakin=confirm("Apakah kamu yakin ingin mengumpulkan jawaban? Setelah dikumpulkan, jawaban tidak dapat diubah.");
+    if(!yakin)return;
+  }
+  sedangMengumpulkan=true;
+  ujianAktif=false;
+  if(timerId)clearInterval(timerId);
+
+  const absen=absenAktif;
+  const nama=document.getElementById("nama").value;
+  const hasil=hitungNilai();
+
+  const jawabanObj={};
+  for(let i=1;i<=25;i++){
+    const j=getJawaban(i);
+    jawabanObj[`soal_${i}`]=Array.isArray(j)?j.join(","):j;
+  }
+
+  dataKirim={
+    nama_siswa:nama,
+    no_absen:absen,
+    kelas_fase:"IV / B",
+    mata_pelajaran:MAPEL,
+    nama_sheet:NAMA_SHEET,
+    jenis_ujian:"Sumatif Akhir Semester Ganjil 2026/2027",
+    waktu_submit:new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta"}),
+    status:otomatis?"Dikumpulkan otomatis (waktu habis)":"Dikumpulkan manual",
+    nilai_pg:hasil.nilaiPG,
+    nilai_pgk:hasil.nilaiPGK,
+    nilai_sementara:hasil.nilaiSementara,
+    pilihan_ganda_benar:`${hasil.pgBenar}/15`,
+    pgk_benar_penuh:`${hasil.pgkBenar}/5`,
+    jawaban:JSON.stringify(jawabanObj)
+  };
+
+  document.getElementById("examPage").classList.remove("active");
+  document.getElementById("resultPage").classList.add("active");
+  document.getElementById("resultName").textContent=`${nama} • No. Absen ${absen}`;
+  document.getElementById("finalScore").textContent=hasil.nilaiSementara;
+  document.getElementById("pgBenar").textContent=hasil.pgBenar;
+  document.getElementById("nilaiPG").textContent=hasil.nilaiPG;
+  document.getElementById("pgkNilai").textContent=hasil.nilaiPGK;
+  buatReview();
+  window.scrollTo({top:0,behavior:"smooth"});
+
+  await kirimKeGuru();
+}
+
+async function kirimKeGuru(){
+  const absen=absenAktif;
+  try{
+    const res=await fetch(ENDPOINT_NILAI,{
+      method:"POST",
+      headers:{"Content-Type":"text/plain;charset=utf-8"},
+      body:JSON.stringify(dataKirim)
+    });
+    if(!res.ok)throw new Error("HTTP "+res.status);
+    const hasil=await res.json();
+    if(!hasil.ok)throw new Error("Server menolak data");
+    // Bersihkan sisa ujian di perangkat supaya bisa mengulang dari awal
+    hapus(kunciLS("mulai",absen));
+    hapus(kunciLS("jawab",absen));
+    document.getElementById("pesanGagal").style.display="none";
+  }catch(error){
+    console.log("Pengiriman gagal:",error);
+    sedangMengumpulkan=false;
+    document.getElementById("pesanGagal").style.display="block";
+  }
+}
+
+function kirimUlang(){
+  if(!dataKirim)return;
+  sedangMengumpulkan=true;
+  kirimKeGuru();
+}
+
+function buatReview(){
+  const review=document.getElementById("review");
+  review.innerHTML="";
+  for(let i=1;i<=15;i++){
+    const j=getJawaban(i);
+    const div=document.createElement("div");
+    div.className="review-item";
+    div.innerHTML=`<strong>Soal ${i}</strong>
+<p>Jawaban kamu: <strong>${j||"Tidak dijawab"}</strong></p>`;
+    review.appendChild(div);
+  }
+  for(let i=16;i<=20;i++){
+    const j=getJawaban(i);
+    const skor=skorPGK(j,kunciPGK[`q${i}`]);
+    const div=document.createElement("div");
+    div.className="review-item";
+    div.innerHTML=`<strong>Soal ${i}</strong>
+<p>Jawaban kamu: <strong>${j.length?j.join(", "):"Tidak dijawab"}</strong></p>
+<p>Nilai: ${skor} / 4</p>`;
+    review.appendChild(div);
+  }
+  for(let i=21;i<=25;i++){
+    const j=getJawaban(i);
+    const div=document.createElement("div");
+    div.className="review-item";
+    div.innerHTML=`<strong>Soal ${i}</strong><p>Jawaban kamu: <strong>${j.trim()?j:"Tidak dijawab"}</strong></p><p>Nilai: dinilai oleh guru</p>`;
+    review.appendChild(div);
+  }
+}
+
+/* ---------- mode ujian ketat ---------- */
+function tampilkanPeringatanKeamanan(){
+  const w=document.getElementById("securityWarning");
+  if(!w)return;
+  w.style.display="block";
+  clearTimeout(window.__warningTimer);
+  window.__warningTimer=setTimeout(()=>{w.style.display="none"},5000);
+}
+
+function kunciUjian(){
+  ujianTerkunci=true;
+  document.getElementById("securityOverlay").style.display="flex";
+  document.getElementById("examForm").querySelectorAll("input, textarea, button").forEach(el=>{el.disabled=true});
+  document.body.style.overflow="hidden";
+}
+
+function bukaDenganPassword(){
+  const password=document.getElementById("guruPassword").value;
+  const error=document.getElementById("passwordError");
+  if(password!==PASSWORD_GURU){
+    error.style.display="block";
+    return;
+  }
+  ujianTerkunci=false;
+  document.getElementById("securityOverlay").style.display="none";
+  document.getElementById("guruPassword").value="";
+  error.style.display="none";
+  document.getElementById("examForm").querySelectorAll("input, textarea, button").forEach(el=>{el.disabled=false});
+  document.body.style.overflow="";
+  updateProgress();
+}
+
+function deteksiKeluarHalaman(){
+  if(!ujianAktif||ujianTerkunci||sedangMengumpulkan)return;
+  if(document.visibilityState==="hidden"){
+    kunciUjian();
+  }else{
+    tampilkanPeringatanKeamanan();
+  }
+}
+
+document.addEventListener("visibilitychange",deteksiKeluarHalaman);
+
+document.addEventListener("contextmenu",e=>{if(ujianAktif)e.preventDefault()});
+["copy","cut","paste"].forEach(ev=>{
+  document.addEventListener(ev,e=>{if(ujianAktif)e.preventDefault()});
+});
+document.addEventListener("keydown",e=>{
+  if(!ujianAktif)return;
+  const key=e.key.toLowerCase();
+  if(e.ctrlKey||e.metaKey||key==="f12")e.preventDefault();
+});
+
+window.addEventListener("beforeunload",e=>{
+  if(ujianAktif&&!ujianTerkunci&&!sedangMengumpulkan){
+    e.preventDefault();
+    e.returnValue="";
+  }
+});
+
+document.addEventListener("change",onJawabanBerubah);
+document.addEventListener("input",onJawabanBerubah);
+</script>
+
+<div id="securityOverlay" style="display:none;position:fixed;inset:0;background:rgba(16,42,67,.97);z-index:99999;color:#fff;align-items:center;justify-content:center;text-align:center;padding:25px;">
+  <div style="max-width:520px;background:#fff;color:#172033;border-radius:18px;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.3)">
+    <div style="font-size:48px;margin-bottom:10px;">🔒</div>
+    <h2 style="margin:0 0 10px;color:#102a43;">UJIAN DIJEDA</h2>
+    <p style="line-height:1.6;margin:0 0 18px;">
+      Kamu keluar dari halaman ujian.
+      Minta izin Bu Guru, lalu masukkan password untuk melanjutkan.
+    </p>
+    <input id="guruPassword" type="password" placeholder="Masukkan password dari Bu Guru"
+      style="margin-bottom:10px;text-align:center;">
+    <button class="btn btn-primary" onclick="bukaDenganPassword()">LANJUTKAN UJIAN</button>
+    <p id="passwordError" style="display:none;color:#c0392b;font-weight:bold;margin:12px 0 0;">
+      Password salah.
+    </p>
+  </div>
+</div>
+
+</body>
+</html>
