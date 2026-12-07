@@ -371,11 +371,11 @@ Berapa liter sisa air di dalam tangki setelah 7 jam?
 <h2>Ujian Selesai 🎉</h2>
 <p id="resultName"></p>
 <div class="score" id="finalScore">0</div>
-<p>Nilai sementara (PG + PG Kompleks)</p>
+<p>Nilai Akhir (maks. 100)</p>
 <div class="result-detail">
 <p><strong>Pilihan Ganda:</strong> <span id="pgBenar"></span> / 15 benar &nbsp;→&nbsp; <span id="nilaiPG"></span> / 45</p>
 <p><strong>PG Kompleks:</strong> <span id="pgkNilai"></span> / 20</p>
-<p><strong>Uraian:</strong> dinilai oleh guru (maks. 35)</p>
+<p><strong>Uraian:</strong> <span id="uraianNilai"></span> / 35</p>
 </div>
 <div class="gagal" id="pesanGagal">
 Jawaban belum berhasil terkirim ke guru. Jangan tutup halaman ini. Periksa koneksi internet, lalu tekan tombol di bawah untuk mengirim ulang.
@@ -393,7 +393,6 @@ Jawaban belum berhasil terkirim ke guru. Jangan tutup halaman ini. Periksa konek
 <script>
 const ENDPOINT_NILAI="https://script.google.com/macros/s/AKfycbzdk-LqdWO9p0Bv_tO-VCVXsW3B3-bQg5zl0HvjthhVysq5IOH13BbDXiU62IoN95GtOw/exec";
 const PASSWORD_GURU="adjiii";
-const NAMA_SHEET="Matematika";
 const MAPEL="Matematika";
 
 // Waktu pengerjaan: 90 menit
@@ -588,7 +587,7 @@ function mulaiTimer(){
   timerId=setInterval(tick,1000);
 }
 
-/* ---------- penilaian ---------- */
+/* ---------- penilaian PG & PG kompleks ---------- */
 // Pilihan ganda kompleks: semua benar & tidak ada salah = 4;
 // satu kesalahan (salah pilih atau kurang satu) = 2; lainnya = 0.
 function skorPGK(jawab,kunci){
@@ -598,6 +597,41 @@ function skorPGK(jawab,kunci){
   const error=salah+kurang;
   if(error===0)return 4;
   if(error===1)return 2;
+  return 0;
+}
+
+/* ---------- penilaian uraian (otomatis, berdasarkan angka jawaban) ---------- */
+// Mengambil semua angka dari tulisan. Titik ribuan (3.245) dibaca sebagai 3245,
+// koma desimal (0,06) dibaca sebagai 0.06.
+function angkaDalamTeks(t){
+  const bersih=t.replace(/(\d)\.(?=\d{3}(?!\d))/g,"$1").replace(/,/g,".");
+  return (bersih.match(/\d+(\.\d+)?/g)||[]).map(Number);
+}
+
+function skorUraianMTK(no,teks){
+  const t=(teks||"").toLowerCase();
+  if(!t.trim())return 0;
+  const angka=angkaDalamTeks(t);
+  const ada=n=>angka.includes(n);
+  const tn=t.replace(/,/g,".");
+  const tk=tn.replace(/\s/g,"");
+
+  if(no===21)return ada(3245)?7:0;
+  if(no===22)return ada(16)?7:0;
+  if(no===23){
+    let s=0;
+    if(ada(84))s+=3;                                        // a. 84%
+    if(/(^|[^\d])0\.06(?!\d)/.test(tn))s+=2;                // b. desimal 0,06
+    if(/(^|[^\d])(6\/100|3\/50)(?!\d)/.test(tk))s+=2;       // b. pecahan 6/100
+    return s;
+  }
+  if(no===24){
+    let s=0;
+    if(/(^|[^\d])3\/10(?!\d)/.test(tk))s+=4;                // pecahan 3/10
+    if(/(^|[^\d])0\.3(?!\d)/.test(tn))s+=3;                 // desimal 0,3
+    return s;
+  }
+  if(no===25)return ada(285)?7:0;
   return 0;
 }
 
@@ -616,9 +650,14 @@ function hitungNilai(){
     if(skor===4)pgkBenar++;
   }
 
+  let nilaiUraian=0;
+  for(let i=21;i<=25;i++){
+    nilaiUraian+=skorUraianMTK(i,getJawaban(i));
+  }
+
   return {
-    pgBenar,nilaiPG,nilaiPGK,pgkBenar,
-    nilaiSementara:nilaiPG+nilaiPGK
+    pgBenar,pgkBenar,nilaiPG,nilaiPGK,nilaiUraian,
+    nilaiAkhir:nilaiPG+nilaiPGK+nilaiUraian
   };
 }
 
@@ -647,13 +686,13 @@ async function kumpulkanUjian(otomatis=false){
     no_absen:absen,
     kelas_fase:"IV / B",
     mata_pelajaran:MAPEL,
-    nama_sheet:NAMA_SHEET,
     jenis_ujian:"Sumatif Akhir Semester Ganjil 2026/2027",
     waktu_submit:new Date().toLocaleString("id-ID",{timeZone:"Asia/Jakarta"}),
     status:otomatis?"Dikumpulkan otomatis (waktu habis)":"Dikumpulkan manual",
     nilai_pg:hasil.nilaiPG,
     nilai_pgk:hasil.nilaiPGK,
-    nilai_sementara:hasil.nilaiSementara,
+    nilai_uraian:hasil.nilaiUraian,
+    nilai_akhir:hasil.nilaiAkhir,
     pilihan_ganda_benar:`${hasil.pgBenar}/15`,
     pgk_benar_penuh:`${hasil.pgkBenar}/5`,
     jawaban:JSON.stringify(jawabanObj)
@@ -662,10 +701,11 @@ async function kumpulkanUjian(otomatis=false){
   document.getElementById("examPage").classList.remove("active");
   document.getElementById("resultPage").classList.add("active");
   document.getElementById("resultName").textContent=`${nama} • No. Absen ${absen}`;
-  document.getElementById("finalScore").textContent=hasil.nilaiSementara;
+  document.getElementById("finalScore").textContent=hasil.nilaiAkhir;
   document.getElementById("pgBenar").textContent=hasil.pgBenar;
   document.getElementById("nilaiPG").textContent=hasil.nilaiPG;
   document.getElementById("pgkNilai").textContent=hasil.nilaiPGK;
+  document.getElementById("uraianNilai").textContent=hasil.nilaiUraian;
   buatReview();
   window.scrollTo({top:0,behavior:"smooth"});
 
@@ -723,9 +763,13 @@ function buatReview(){
   }
   for(let i=21;i<=25;i++){
     const j=getJawaban(i);
+    const skor=skorUraianMTK(i,j);
+    const maks=(i===24)?7:7;
     const div=document.createElement("div");
     div.className="review-item";
-    div.innerHTML=`<strong>Soal ${i}</strong><p>Jawaban kamu: <strong>${j.trim()?j:"Tidak dijawab"}</strong></p><p>Nilai: dinilai oleh guru</p>`;
+    div.innerHTML=`<strong>Soal ${i}</strong>
+<p>Jawaban kamu: <strong>${j.trim()?j:"Tidak dijawab"}</strong></p>
+<p>Nilai: ${skor} / ${maks}</p>`;
     review.appendChild(div);
   }
 }
